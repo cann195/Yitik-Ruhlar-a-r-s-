@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yitik Ruhların Çağrısı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --kr: #A32D2D;
+    --kr-dark: #6b1e1e;
+    --kr-dim: #2e1010;
+    --bg: #0a0a0a;
+    --bg2: #0e0e0e;
+    --bg3: #111;
+    --border: #1e1e1e;
+    --border2: #2a2a2a;
+    --text: #c8c2b5;
+    --text2: #888;
+    --text3: #555;
+    --text4: #333;
+    --cream: #e2ddd4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .logo span { color: var(--kr); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 11px;
+    color: var(--text3);
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    background: var(--bg2);
+    border-bottom: 0.5px solid var(--border);
+    padding: 6rem 2rem 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-line {
+    width: 1px;
+    height: 56px;
+    background: var(--kr);
+    margin: 0 auto 2.5rem;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--kr);
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .hero-edition {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text4);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 180px;
+    margin: 0 auto 2.5rem;
+  }
+  .hero-divider-line { flex: 1; height: 0.5px; background: var(--border2); }
+  .hero-divider-dot { width: 3px; height: 3px; background: var(--kr); border-radius: 50%; }
+  .hero-manifesto {
+    max-width: 420px;
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: var(--text3);
+    line-height: 2;
+    font-style: italic;
+    margin-bottom: 3rem;
+    border-left: 1px solid var(--kr);
+    padding-left: 1.5rem;
+    text-align: left;
+  }
+  .hero-manifesto strong {
+    color: var(--kr);
+    font-style: normal;
+    font-weight: 400;
+  }
+  .hero-btn {
+    background: transparent;
+    color: var(--text2);
+    border: 0.5px solid var(--border2);
+    padding: 12px 32px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    transition: border-color 0.2s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .hero-btn:hover { border-color: var(--kr); color: var(--cream); }
+
+  /* SECTIONS */
+  section {
+    padding: 4rem 2.5rem;
+    background: var(--bg);
+  }
+  section.alt { background: var(--bg2); }
+
+  .sec-head { text-align: center; margin-bottom: 3rem; }
+  .sec-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--kr);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .sec-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  /* SAYILAR */
+  .sayilar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .sayi-card {
+    background: var(--bg2);
+    padding: 2rem 1.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .sayi-card:hover { background: #141414; }
+  .sayi-num {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--kr);
+    text-transform: uppercase;
+  }
+  .sayi-baslik {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+  .sayi-tema { font-size: 11px; color: var(--text3); letter-spacing: 0.06em; }
+  .sayi-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--kr-dark);
+    border: 0.5px solid var(--kr-dim);
+    padding: 3px 10px;
+    margin-top: auto;
+    width: fit-content;
+  }
+  .sayi-alinti {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    color: var(--text4);
+    font-style: italic;
+    border-top: 0.5px solid var(--border);
+    padding-top: 12px;
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+  .sayi-card.dim { opacity: 0.3; pointer-events: none; }
+
+  /* MANİFESTO */
+  .manifesto-block {
+    max-width: 560px;
+    margin: 0 auto;
+    border: 0.5px solid var(--border);
+    border-top: 1px solid var(--kr);
+    background: var(--bg2);
+    padding: 3.5rem 3rem;
+    text-align: center;
+  }
+  .manifesto-block p {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--text3);
+    line-height: 2;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .manifesto-block p:last-of-type { margin-bottom: 0; }
+  .manifesto-attr {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--kr);
+    text-transform: uppercase;
+    margin-top: 2rem;
+  }
+
+  /* İLETİŞİM */
+  .contact-block {
+    max-width: 440px;
+    margin: 0 auto;
+    text-align: center;
+    border: 0.5px solid var(--border);
+    background: var(--bg2);
+    padding: 3rem 2.5rem;
+  }
+  .contact-block p {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    color: var(--text3);
+    line-height: 1.9;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+  .contact-email {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--kr);
+    border: 0.5px solid var(--kr-dim);
+    padding: 12px 24px;
+    text-decoration: none;
+    transition: background 0.2s;
+    text-transform: lowercase;
+  }
+  .contact-email:hover { background: #160808; }
+
+  /* FOOTER */
+  footer {
+    background: #060606;
+    border-top: 0.5px solid var(--border);
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: #252525;
+    margin-bottom: 6px;
+  }
+  .footer-logo span { color: #4a1515; }
+  .footer-copy {
+    font-size: 10px;
+    color: #222;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 36px; }
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 3rem 1.25rem; }
+    .manifesto-block { padding: 2.5rem 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Yitik Ruhların <span>Çağrısı</span></a>
+  <ul class="nav-links">
+    <li><a href="#sayilar">Sayılar</a></li>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-eyebrow">Sanat &amp; Melankoli · Dijital Dergi</div>
+  <h1>Yitik Ruhların<br>Çağrısı</h1>
+  <div class="hero-edition">Güz 2026 · Sayı 01</div>
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <div class="hero-divider-dot"></div>
+    <div class="hero-divider-line"></div>
+  </div>
+  <div class="hero-manifesto">
+    Anlam vermiyoruz. <strong>Çağırıyoruz.</strong><br>
+    Ruhu rahatlatmak için değil —<br>
+    onu olduğu gibi tanımak için.<br>
+    Eğer içinizde bir şeyler kıpırdadıysa,<br>
+    aradığınız cevap size zaten ulaşmıştır.
+  </div>
+  <a href="#sayilar" class="hero-btn">Son Sayıyı Oku</a>
+</div>
+
+<section class="alt" id="sayilar">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Yayınlar</div>
+    <div class="sec-title">Sayılar</div>
+  </div>
+  <div class="sayilar-grid">
+    <a class="sayi-card" href="#">
+      <div class="sayi-num">Sayı 01 · Güz 2026</div>
+      <div class="sayi-baslik">Bir Yitik Ruh:<br>Zdzisław Beksiński</div>
+      <div class="sayi-tema">Beksiński Dijital Dergisi</div>
+      <div class="sayi-tag">Sanat &amp; Melankoli</div>
+      <div class="sayi-alinti">"Karanlığı yüceltmedi, onu normalleştirdi."</div>
+    </a>
+    <div class="sayi-card dim">
+      <div class="sayi-num">Sayı 02 · Yakında</div>
+      <div class="sayi-baslik">—</div>
+      <div class="sayi-tema">Henüz duyurulmadı</div>
+      <div class="sayi-tag">Bekleniyor</div>
+    </div>
+    <div class="sayi-card dim">
+      <div class="sayi-num">Sayı 03 · Yakında</div>
+      <div class="sayi-baslik">—</div>
+      <div class="sayi-tema">Henüz duyurulmadı</div>
+      <div class="sayi-tag">Bekleniyor</div>
+    </div>
+  </div>
+</section>
+
+<section id="manifesto">
+  <div class="sec-head">
+    <div class="sec-eyebrow">Manifesto</div>
+    <div class="sec-title">Neden varız?</div>
+  </div>
+  <div class="manifesto-block">
+    <p>Bu dergi, ruhu rahatlatmak veya onu avutmak için değil; bilakis onu olduğu gibi tanımak için vardır.</p>
+    <p>Karanlık, insan doğasına yabancı bir şey değildir. Korku ve ürperti, bize ait olanlardır. Beksiński bunu biliyordu — eserlerinde çığlık atmadı, sadece sessizliğe uzun süre baktı.</p>
+    <p>Eğer bu tekinsiz, kırmızı gökyüzünün altında ve ince bacaklı tahtların gölgesinde içinizde bir şeyler kıpırdadıysa — aradığınız cevap size zaten ulaşmıştır.</p>
+    <div class="manifesto-attr">— Yitik Ruhların Çağrısı</div>
+  </div>
+</section>
+
+<section class="alt" id="iletisim">
+  <div class="sec-head">
+    <div class="sec-eyebrow">İletişim</div>
+    <div class="sec-title">Ulaşın</div>
+  </div>
+  <div class="contact-block">
+    <p>Katkı, iş birliği ya da yalnızca sesinizi duyurmak için.</p>
+    <a class="contact-email" href="mailto:yitikruhlarincagrisi@gmail.com">
+      yitikruhlarincagrisi@gmail.com
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Yitik Ruhların <span>Çağrısı</span></div>
+  <div class="footer-copy">© Güz 2026 · Tüm hakları saklıdır</div>
+</footer>
+
+</body>
+</html>
