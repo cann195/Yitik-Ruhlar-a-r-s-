@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -192,6 +193,11 @@
     flex-direction: column;
     gap: 12px;
     text-decoration: none;
+    border: none;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
   }
   .sayi-card:hover { background: #141414; }
   .sayi-num {
@@ -308,6 +314,73 @@
     text-transform: uppercase;
   }
 
+  /* PDF MODAL */
+  .pdf-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6,5,5,0.92);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 3vh 4vw;
+  }
+  .pdf-overlay.open { display: flex; }
+  .pdf-modal {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-top: 1px solid var(--kr);
+    width: min(900px, 100%);
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  }
+  .pdf-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .pdf-modal-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: var(--cream);
+  }
+  .pdf-modal-title span {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--kr);
+    text-transform: uppercase;
+    margin-bottom: 0.4em;
+    font-family: 'Inter', sans-serif;
+  }
+  .pdf-modal-actions { display: flex; align-items: center; gap: 1.5rem; }
+  .pdf-modal-actions a {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .pdf-modal-actions a:hover { color: var(--kr); }
+  .pdf-modal-close {
+    background: none;
+    border: none;
+    color: var(--text3);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.2em;
+  }
+  .pdf-modal-close:hover { color: var(--kr); }
+  .pdf-modal-body { flex: 1; background: #000; }
+  .pdf-modal-body iframe { width: 100%; height: 100%; border: none; }
+
   /* RESPONSIVE */
   @media (max-width: 600px) {
     .hero h1 { font-size: 36px; }
@@ -315,6 +388,9 @@
     .nav-links { gap: 1.25rem; }
     section { padding: 3rem 1.25rem; }
     .manifesto-block { padding: 2.5rem 1.5rem; }
+    .pdf-modal { height: 85vh; }
+    .pdf-modal-title { font-size: 15px; }
+    .pdf-modal-actions { gap: 1rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -359,13 +435,13 @@
     <div class="sec-title">Sayılar</div>
   </div>
   <div class="sayilar-grid">
-    <a class="sayi-card" href="#">
+    <button class="sayi-card" onclick="openPdfModal()" type="button">
       <div class="sayi-num">Sayı 01 · Güz 2026</div>
       <div class="sayi-baslik">Bir Yitik Ruh:<br>Zdzisław Beksiński</div>
       <div class="sayi-tema">Beksiński Dijital Dergisi</div>
       <div class="sayi-tag">Sanat &amp; Melankoli</div>
       <div class="sayi-alinti">"Karanlığı yüceltmedi, onu normalleştirdi."</div>
-    </a>
+    </button>
     <div class="sayi-card dim">
       <div class="sayi-num">Sayı 02 · Yakında</div>
       <div class="sayi-baslik">—</div>
@@ -411,6 +487,50 @@
   <div class="footer-logo">Yitik Ruhların <span>Çağrısı</span></div>
   <div class="footer-copy">© Güz 2026 · Tüm hakları saklıdır</div>
 </footer>
+
+<!-- PDF MODAL -->
+<div class="pdf-overlay" id="pdfOverlay">
+  <div class="pdf-modal">
+    <div class="pdf-modal-head">
+      <div class="pdf-modal-title">
+        <span>Güz 2026 · Sayı 01</span>
+        Bir Yitik Ruh: Zdzisław Beksiński
+      </div>
+      <div class="pdf-modal-actions">
+        <a href="Bir Yitik Ruh_ Beksiński Dijital Dergisi.pdf.pdf" target="_blank" rel="noopener">Yeni sekmede aç</a>
+        <a href="Bir Yitik Ruh_ Beksiński Dijital Dergisi.pdf.pdf" download>İndir</a>
+        <button class="pdf-modal-close" onclick="closePdfModal()" aria-label="Kapat">×</button>
+      </div>
+    </div>
+    <div class="pdf-modal-body">
+      <iframe id="pdfFrame" src="" title="Sayı 01 — Bir Yitik Ruh: Zdzisław Beksiński"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  var PDF_PATH = "Bir Yitik Ruh_ Beksiński Dijital Dergisi.pdf.pdf";
+
+  function openPdfModal() {
+    document.getElementById('pdfFrame').src = PDF_PATH;
+    document.getElementById('pdfOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePdfModal() {
+    document.getElementById('pdfOverlay').classList.remove('open');
+    document.getElementById('pdfFrame').src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('pdfOverlay').addEventListener('click', function (e) {
+    if (e.target === this) closePdfModal();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePdfModal();
+  });
+</script>
 
 </body>
 </html>
