@@ -12,19 +12,19 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --kr: #A32D2D;
-    --kr-dark: #6b1e1e;
-    --kr-dim: #2e1010;
-    --bg: #0a0a0a;
-    --bg2: #0e0e0e;
-    --bg3: #111;
-    --border: #1e1e1e;
-    --border2: #2a2a2a;
-    --text: #c8c2b5;
-    --text2: #888;
-    --text3: #555;
-    --text4: #333;
-    --cream: #e2ddd4;
+    --accent:     #b08a7a;
+    --accent-mid: #c9a99b;
+    --accent-dim: #e8d5ce;
+    --bg:         #faf6f2;
+    --bg2:        #f4ede6;
+    --bg3:        #ede3da;
+    --border:     #e0d3c8;
+    --border2:    #d4c4b8;
+    --text:       #3d2f28;
+    --text2:      #7a6258;
+    --text3:      #a08878;
+    --text4:      #c4aba0;
+    --cream:      #2e1f18;
   }
 
   html { scroll-behavior: smooth; }
@@ -38,7 +38,6 @@
     line-height: 1.7;
   }
 
-  /* NAV */
   nav {
     background: var(--bg2);
     border-bottom: 0.5px solid var(--border);
@@ -58,7 +57,7 @@
     letter-spacing: 0.05em;
     text-decoration: none;
   }
-  .logo span { color: var(--kr); }
+  .logo span { color: var(--accent); }
   .nav-links { display: flex; gap: 2rem; list-style: none; }
   .nav-links a {
     font-size: 11px;
@@ -70,7 +69,6 @@
   }
   .nav-links a:hover { color: var(--text); }
 
-  /* HERO */
   .hero {
     background: var(--bg2);
     border-bottom: 0.5px solid var(--border);
@@ -83,13 +81,13 @@
   .hero-line {
     width: 1px;
     height: 56px;
-    background: var(--kr);
+    background: var(--accent);
     margin: 0 auto 2.5rem;
   }
   .hero-eyebrow {
     font-size: 10px;
     letter-spacing: 0.24em;
-    color: var(--kr);
+    color: var(--accent);
     text-transform: uppercase;
     margin-bottom: 1.25rem;
   }
@@ -97,7 +95,7 @@
     font-family: 'EB Garamond', serif;
     font-size: 52px;
     font-weight: 400;
-    color: var(--cream);
+    color: var(--text);
     letter-spacing: -0.5px;
     line-height: 1.1;
     margin-bottom: 0.4rem;
@@ -117,21 +115,21 @@
     margin: 0 auto 2.5rem;
   }
   .hero-divider-line { flex: 1; height: 0.5px; background: var(--border2); }
-  .hero-divider-dot { width: 3px; height: 3px; background: var(--kr); border-radius: 50%; }
+  .hero-divider-dot { width: 3px; height: 3px; background: var(--accent); border-radius: 50%; }
   .hero-manifesto {
     max-width: 420px;
     font-family: 'EB Garamond', serif;
     font-size: 17px;
-    color: var(--text3);
+    color: var(--text2);
     line-height: 2;
     font-style: italic;
     margin-bottom: 3rem;
-    border-left: 1px solid var(--kr);
+    border-left: 1px solid var(--accent-mid);
     padding-left: 1.5rem;
     text-align: left;
   }
   .hero-manifesto strong {
-    color: var(--kr);
+    color: var(--accent);
     font-style: normal;
     font-weight: 400;
   }
@@ -150,9 +148,8 @@
     text-decoration: none;
     display: inline-block;
   }
-  .hero-btn:hover { border-color: var(--kr); color: var(--cream); }
+  .hero-btn:hover { border-color: var(--accent); color: var(--text); }
 
-  /* SECTIONS */
   section {
     padding: 4rem 2.5rem;
     background: var(--bg);
@@ -163,7 +160,7 @@
   .sec-eyebrow {
     font-size: 10px;
     letter-spacing: 0.22em;
-    color: var(--kr);
+    color: var(--accent);
     text-transform: uppercase;
     margin-bottom: 0.75rem;
   }
@@ -171,10 +168,9 @@
     font-family: 'EB Garamond', serif;
     font-size: 28px;
     font-weight: 400;
-    color: var(--cream);
+    color: var(--text);
   }
 
-  /* SAYILAR */
   .sayilar-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -199,17 +195,17 @@
     font-family: inherit;
     color: inherit;
   }
-  .sayi-card:hover { background: #141414; }
+  .sayi-card:hover { background: var(--bg3); }
   .sayi-num {
     font-size: 10px;
     letter-spacing: 0.16em;
-    color: var(--kr);
+    color: var(--accent);
     text-transform: uppercase;
   }
   .sayi-baslik {
     font-family: 'EB Garamond', serif;
     font-size: 20px;
-    color: var(--cream);
+    color: var(--text);
     line-height: 1.3;
   }
   .sayi-tema { font-size: 11px; color: var(--text3); letter-spacing: 0.06em; }
@@ -218,8 +214,8 @@
     font-size: 10px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--kr-dark);
-    border: 0.5px solid var(--kr-dim);
+    color: var(--accent);
+    border: 0.5px solid var(--accent-dim);
     padding: 3px 10px;
     margin-top: auto;
     width: fit-content;
@@ -227,21 +223,20 @@
   .sayi-alinti {
     font-family: 'EB Garamond', serif;
     font-size: 14px;
-    color: var(--text4);
+    color: var(--text3);
     font-style: italic;
     border-top: 0.5px solid var(--border);
     padding-top: 12px;
     margin-top: 4px;
     line-height: 1.6;
   }
-  .sayi-card.dim { opacity: 0.3; pointer-events: none; }
+  .sayi-card.dim { opacity: 0.4; pointer-events: none; }
 
-  /* MANİFESTO */
   .manifesto-block {
     max-width: 560px;
     margin: 0 auto;
     border: 0.5px solid var(--border);
-    border-top: 1px solid var(--kr);
+    border-top: 1px solid var(--accent);
     background: var(--bg2);
     padding: 3.5rem 3rem;
     text-align: center;
@@ -249,7 +244,7 @@
   .manifesto-block p {
     font-family: 'EB Garamond', serif;
     font-size: 18px;
-    color: var(--text3);
+    color: var(--text2);
     line-height: 2;
     font-style: italic;
     margin-bottom: 1.5rem;
@@ -258,12 +253,11 @@
   .manifesto-attr {
     font-size: 10px;
     letter-spacing: 0.2em;
-    color: var(--kr);
+    color: var(--accent);
     text-transform: uppercase;
     margin-top: 2rem;
   }
 
-  /* İLETİŞİM */
   .contact-block {
     max-width: 440px;
     margin: 0 auto;
@@ -275,7 +269,7 @@
   .contact-block p {
     font-family: 'EB Garamond', serif;
     font-size: 16px;
-    color: var(--text3);
+    color: var(--text2);
     line-height: 1.9;
     font-style: italic;
     margin-bottom: 2rem;
@@ -284,18 +278,17 @@
     display: inline-block;
     font-size: 12px;
     letter-spacing: 0.1em;
-    color: var(--kr);
-    border: 0.5px solid var(--kr-dim);
+    color: var(--accent);
+    border: 0.5px solid var(--accent-mid);
     padding: 12px 24px;
     text-decoration: none;
     transition: background 0.2s;
     text-transform: lowercase;
   }
-  .contact-email:hover { background: #160808; }
+  .contact-email:hover { background: var(--accent-dim); }
 
-  /* FOOTER */
   footer {
-    background: #060606;
+    background: var(--bg3);
     border-top: 0.5px solid var(--border);
     padding: 2.5rem;
     text-align: center;
@@ -303,22 +296,21 @@
   .footer-logo {
     font-family: 'EB Garamond', serif;
     font-size: 18px;
-    color: #252525;
+    color: var(--text3);
     margin-bottom: 6px;
   }
-  .footer-logo span { color: #4a1515; }
+  .footer-logo span { color: var(--accent-mid); }
   .footer-copy {
     font-size: 10px;
-    color: #222;
+    color: var(--text4);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  /* PDF MODAL */
   .pdf-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(6,5,5,0.92);
+    background: rgba(180,155,140,0.35);
     backdrop-filter: blur(3px);
     display: none;
     align-items: center;
@@ -330,12 +322,12 @@
   .pdf-modal {
     background: var(--bg2);
     border: 0.5px solid var(--border);
-    border-top: 1px solid var(--kr);
+    border-top: 1px solid var(--accent);
     width: min(900px, 100%);
     height: 90vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+    box-shadow: 0 8px 40px rgba(100,70,60,0.12);
   }
   .pdf-modal-head {
     display: flex;
@@ -347,13 +339,13 @@
   .pdf-modal-title {
     font-family: 'EB Garamond', serif;
     font-size: 17px;
-    color: var(--cream);
+    color: var(--text);
   }
   .pdf-modal-title span {
     display: block;
     font-size: 10px;
     letter-spacing: 0.18em;
-    color: var(--kr);
+    color: var(--accent);
     text-transform: uppercase;
     margin-bottom: 0.4em;
     font-family: 'Inter', sans-serif;
@@ -367,7 +359,7 @@
     text-decoration: none;
     transition: color 0.2s;
   }
-  .pdf-modal-actions a:hover { color: var(--kr); }
+  .pdf-modal-actions a:hover { color: var(--accent); }
   .pdf-modal-close {
     background: none;
     border: none;
@@ -377,11 +369,10 @@
     cursor: pointer;
     padding: 0 0.2em;
   }
-  .pdf-modal-close:hover { color: var(--kr); }
-  .pdf-modal-body { flex: 1; background: #000; }
+  .pdf-modal-close:hover { color: var(--accent); }
+  .pdf-modal-body { flex: 1; background: var(--bg3); }
   .pdf-modal-body iframe { width: 100%; height: 100%; border: none; }
 
-  /* RESPONSIVE */
   @media (max-width: 600px) {
     .hero h1 { font-size: 36px; }
     nav { padding: 0 1.25rem; }
@@ -488,7 +479,6 @@
   <div class="footer-copy">© Güz 2026 · Tüm hakları saklıdır</div>
 </footer>
 
-<!-- PDF MODAL -->
 <div class="pdf-overlay" id="pdfOverlay">
   <div class="pdf-modal">
     <div class="pdf-modal-head">
